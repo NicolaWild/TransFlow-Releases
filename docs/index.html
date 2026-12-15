@@ -109,31 +109,18 @@
     }
     .editor-heading h2 { margin: 0; font-size: clamp(1.35rem, 2.1vw, 1.85rem); }
     .editor-heading a { color: #f6cfb6; font-size: .95rem; }
-    .conversation-example {
-      display: grid;
-      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    .editor-image {
+      margin: 0;
       overflow: hidden;
       border: 1px solid #967160;
       border-radius: .85rem;
-      background: #fff9f3;
-      color: var(--ink);
+      background: #f6ede6;
       box-shadow: 0 1.25rem 3rem rgb(14 8 6 / 32%);
     }
-    .example-rule, .example-chat { padding: clamp(1.25rem, 3.5vw, 3rem); }
-    .example-rule { background: #f6e5d8; }
-    .conversation-example h3 { margin: 0 0 .8rem; font-size: 1.2rem; }
-    .example-rule p { margin: 0; max-width: 24rem; }
-    .example-turn {
-      margin: .7rem 0 0;
-      border: 1px solid #e5ccbd;
-      border-radius: .65rem;
-      padding: .65rem .9rem;
-    }
-    .example-turn p { margin: .15rem 0 0; }
-    .example-turn strong { color: #76331e; font-size: .9rem; }
-    @media (max-width: 47rem) {
-      .conversation-example { grid-template-columns: minmax(0, 1fr); }
-    }
+    .editor-image a { display: block; }
+    .editor-image a:focus-visible { outline-offset: -5px; outline-color: var(--accent); }
+    .editor-image img { display: block; width: 100%; height: auto; }
+    .editor-note { margin: .9rem 0 0; color: #f2d5c3; font-size: .95rem; }
     .memory { background: #fcf7f1; }
     .memory .shell { padding-block: clamp(2.8rem, 6vw, 6rem); }
     .memory h2 {
@@ -189,25 +176,15 @@
     <section class="editor" aria-labelledby="editor-title">
       <div class="shell">
         <div class="editor-heading">
-          <h2 id="editor-title">项目对话示例</h2>
+          <h2 id="editor-title">项目示例 · 设备操作手册</h2>
+          <a href="./transflow-editor-demo.png" target="_blank" rel="noopener">查看示例大图</a>
         </div>
-        <div class="conversation-example">
-          <div class="example-rule">
-            <h3>项目规则</h3>
-            <p>统一用「工作台」翻译 <span lang="en">workspace</span>，操作提示保持简洁。</p>
-          </div>
-          <div class="example-chat">
-            <h3>右侧 AI 对话</h3>
-            <div class="example-turn">
-              <strong>你</strong>
-              <p>检查这段译文，把错用的术语改过来，再记下我刚才补充的要求。</p>
-            </div>
-            <div class="example-turn">
-              <strong>AI 助手</strong>
-              <p>已把两处「工作区」改为「工作台」。新要求也已写入项目规则，后续会沿用。</p>
-            </div>
-          </div>
-        </div>
+        <figure class="editor-image">
+          <a href="./transflow-editor-demo.png" target="_blank" rel="noopener" aria-label="查看设备操作手册翻译示例大图">
+            <img src="./transflow-editor-demo.png" width="1672" height="941" alt="左侧高亮第 02 段修订后的译文，右侧 AI 对话显示检查结果和更新后的项目规则" decoding="async">
+          </a>
+        </figure>
+        <p class="editor-note">AI 将第 02 段的「控制板」统一为「控制面板」，并把这条术语规则写回项目，后续译文可以沿用。</p>
       </div>
     </section>
     <section class="memory" aria-labelledby="memory-title">
