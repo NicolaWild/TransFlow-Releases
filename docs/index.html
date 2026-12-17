@@ -15,6 +15,7 @@
       --muted: #68554b;
       --accent: #a23d21;
       --divider: #e4d6ca;
+      --shell-max: 100rem;
       --gutter: clamp(1.15rem, 4.4vw, 5rem);
       font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
       line-height: 1.6;
@@ -24,20 +25,21 @@
     * { box-sizing: border-box; }
     body {
       min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
       background: radial-gradient(ellipse at 50% -10%, #f2d8c4 0, transparent 38rem), var(--paper);
     }
     a { color: inherit; text-underline-offset: .23em; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
     .shell {
-      width: min(100%, 100rem);
+      width: min(100%, var(--shell-max));
       padding-inline: var(--gutter);
       margin-inline: auto;
     }
     .masthead {
       display: flex;
       justify-content: center;
-      padding-block: clamp(1.65rem, 3.6vw, 3.1rem) 0;
+      padding-block: clamp(.9rem, 3vh, 2.25rem) 0;
     }
     .brand {
       display: inline-flex;
@@ -51,12 +53,12 @@
     }
     .brand img { display: block; width: 2.25rem; height: 2.25rem; }
     .hero {
-      padding-block: clamp(2rem, 4vw, 3.75rem) clamp(2.2rem, 5vw, 4.3rem);
+      padding-block: clamp(.9rem, 2.9vh, 2.5rem) clamp(1rem, 3.2vh, 2.6rem);
       text-align: center;
     }
     .hero h1 {
       margin: 0;
-      font-size: clamp(2.3rem, 5.95vw, 6.15rem);
+      font-size: clamp(2.15rem, min(5.95vw, 8.6vh), 6.15rem);
       font-weight: 800;
       letter-spacing: -.063em;
       line-height: 1.12;
@@ -64,20 +66,20 @@
     }
     .hero h1 span { color: var(--accent); }
     .hero-copy {
-      max-width: 36rem;
-      margin: 1.2rem auto 0;
+      max-width: 50rem;
+      margin: clamp(.5rem, 1.2vh, .9rem) auto 0;
       color: var(--muted);
       font-size: clamp(1rem, 1.4vw, 1.22rem);
-      line-height: 1.7;
-      text-wrap: pretty;
+      line-height: 1.55;
+      text-wrap: balance;
     }
     .download {
       display: inline-flex;
-      min-height: 3.35rem;
+      min-height: 3rem;
       align-items: center;
       justify-content: center;
-      margin-top: 1.6rem;
-      padding: .75rem 1.35rem;
+      margin-top: clamp(.75rem, 1.8vh, 1.25rem);
+      padding: .65rem 1.35rem;
       border-radius: .7rem;
       background: var(--accent);
       color: white;
@@ -85,7 +87,7 @@
       text-decoration: none;
     }
     .download:hover { background: #853019; }
-    .download-details { margin: .55rem 0 0; color: var(--muted); font-size: .89rem; }
+    .download-details { margin: .35rem 0 0; color: var(--muted); font-size: .89rem; }
     .product { margin: 0; }
     .product-image {
       display: block;
@@ -101,13 +103,45 @@
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      justify-content: space-between;
-      gap: .35rem 1.4rem;
-      padding-block: .9rem 2rem;
+      justify-content: center;
+      gap: .25rem 1rem;
+      padding-block: .55rem .95rem;
+      text-align: center;
       color: var(--muted);
       font-size: .94rem;
     }
     .product-caption a { color: #76331e; white-space: nowrap; }
+    @media (min-width: 48rem) and (min-height: 30rem) {
+      @supports (height: 1cqh) {
+        body {
+          display: grid;
+          grid-template-rows: auto minmax(0, 1fr);
+          height: 100vh;
+          height: 100svh;
+        }
+        main {
+          display: grid;
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        .product {
+          --editor-aspect: calc(1500 / 790);
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+        .product-caption { flex-shrink: 0; }
+        /* Let the screenshot use the space left after the hero and caption. */
+        .product-preview {
+          container-type: size;
+          flex: 1 1 auto;
+          max-height: calc((min(100vw, var(--shell-max)) - 2 * var(--gutter) - 2px) / var(--editor-aspect) + 2px);
+        }
+        .product-image {
+          width: min(100%, calc((100cqh - 2px) * var(--editor-aspect) + 2px));
+          margin-inline: auto;
+        }
+      }
+    }
     @media (max-width: 27rem) {
       .brand img { width: 2rem; height: 2rem; }
       .product-image { border-radius: .55rem; }
@@ -131,9 +165,11 @@
     </section>
     <section class="shell" aria-labelledby="example-caption">
       <figure class="product">
-        <a class="product-image" href="./transflow-native-editor.webp" target="_blank" rel="noopener" aria-label="查看翻译编辑器示例大图">
-          <img src="./transflow-native-editor.webp" width="1500" height="790" alt="TransFlow 翻译编辑器示例。左侧显示原文与修订后的译文，右侧 AI 对话沿用项目术语、修改译文并保存新的翻译规则。">
-        </a>
+        <div class="product-preview">
+          <a class="product-image" href="./transflow-native-editor.webp" target="_blank" rel="noopener" aria-label="查看翻译编辑器示例大图">
+            <img src="./transflow-native-editor.webp" width="1500" height="790" alt="TransFlow 翻译编辑器示例。左侧显示原文与修订后的译文，右侧 AI 对话沿用项目术语、修改译文并保存新的翻译规则。">
+          </a>
+        </div>
         <figcaption class="product-caption" id="example-caption">
           <span>示例中，AI 沿用「检修模式」的项目译法，并把界面名称的写法保存为翻译规则。</span>
           <a href="./transflow-native-editor.webp" target="_blank" rel="noopener">查看大图</a>
