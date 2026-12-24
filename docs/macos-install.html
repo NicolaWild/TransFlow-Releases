@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TransFlow Mac 安装说明</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      color: #231a16;
+      background: #fbf7f2;
+    }
+    body { margin: 0; }
+    main { max-width: 42rem; margin: auto; padding: clamp(1.25rem, 6vw, 4rem); }
+    h1 { margin: 0 0 1.25rem; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.2; }
+    h2 { margin: 0 0 .65rem; font-size: 1.2rem; }
+    p, ol { margin: 0 0 1rem; }
+    ol { padding-left: 1.5rem; }
+    li + li { margin-top: .65rem; }
+    a { color: #853019; text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid #a23d21; outline-offset: 3px; }
+    section { margin: 1.5rem 0; padding: 1.15rem 1.35rem; border: 1px solid #e4d6ca; border-radius: .9rem; background: #fff; }
+    .help { margin-bottom: 0; color: #68554b; font-size: .92rem; }
+    footer { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TransFlow Mac 安装说明</h1>
+    <p>打开下载的 DMG，把 <strong>TransFlow</strong> 拖到<strong>应用程序</strong>，再从“应用程序”打开它。</p>
+    <section aria-labelledby="first-launch">
+      <h2 id="first-launch">首次打开提示无法验证开发者</h2>
+      <p>确认安装包来自 TransFlow 下载页后，按下面的步骤在 macOS 中确认打开。</p>
+      <ol>
+        <li>关闭安全提示。“仍要打开”只会在你尝试启动过 TransFlow 后出现。</li>
+        <li>打开<strong>系统设置 → 隐私与安全性</strong>，向下滚动到<strong>安全性</strong>，找到 TransFlow。</li>
+        <li>点击<strong>仍要打开（Open Anyway）</strong>，按系统弹窗提示确认。</li>
+      </ol>
+      <p class="help">如果这是单位管理的 Mac，且没有“仍要打开”选项，请联系 IT 管理员。</p>
+    </section>
+    <footer>
+      <a href="https://nicolawild.github.io/TransFlow-Releases/">TransFlow 下载页</a>
+      <a href="https://support.apple.com/zh-cn/102445">Apple 官方说明</a>
+    </footer>
+  </main>
+</body>
+</html>

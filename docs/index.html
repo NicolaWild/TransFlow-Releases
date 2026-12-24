@@ -97,7 +97,16 @@
     }
     .download small { font-weight: 500; }
     .download:hover { background: #853019; }
-    .download-details { margin: .35rem 0 0; color: var(--muted); font-size: .89rem; }
+    .download-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .25rem .8rem;
+      margin: .35rem 0 0;
+      color: var(--muted);
+      font-size: .89rem;
+    }
+    .download-details a { color: #76331e; }
     .product { margin: 0; }
     .product-image {
       display: block;
@@ -182,7 +191,10 @@
           <small>Apple 芯片 · .dmg</small>
         </a>
       </div>
-      <p class="download-details" role="status">最新版本 <span data-transflow-version>v1.0.15</span></p>
+      <p class="download-details">
+        <span role="status">最新版本 <span data-transflow-version>v1.0.15</span></span>
+        <a href="./macos-install.html">Mac 首次打开遇到提示？</a>
+      </p>
     </section>
     <section class="shell" aria-labelledby="example-caption">
       <figure class="product">
