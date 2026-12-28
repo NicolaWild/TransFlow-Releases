@@ -6,6 +6,7 @@
   <meta name="description" content="TransFlow 使用说明。了解如何创建项目、更新资料、筛选术语、预翻译、使用 AI 对话，以及采集和回填 Lingotek 文档。">
   <meta name="theme-color" content="#fbf7f2">
   <link rel="icon" href="./transflow.ico">
+  <link rel="stylesheet" href="./site-nav.css">
   <title>TransFlow 使用说明</title>
   <style>
     :root {
@@ -27,25 +28,6 @@
     a { color: var(--accent); text-underline-offset: .2em; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .shell { width: min(100% - 2rem, 76rem); margin-inline: auto; }
-    .topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
-    .topbar .shell {
-      display: flex;
-      min-height: 3.65rem;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      color: var(--ink);
-      font-size: 1.16rem;
-      font-weight: 750;
-      text-decoration: none;
-    }
-    .brand img { display: block; }
-    .back-link { font-size: .91rem; font-weight: 600; }
     .intro { padding: clamp(1.9rem, 5vw, 3.6rem) 0 clamp(1.45rem, 3vw, 2.4rem); }
     h1, h2, h3 { margin: 0; line-height: 1.35; }
     h1 { font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -.04em; }
@@ -106,7 +88,7 @@
     }
     @media print {
       :root { background: white; }
-      .topbar, .toc { display: none; }
+      .site-header, .toc { display: none; }
       .shell { width: 100%; }
       .layout { display: block; }
       figure { break-inside: avoid; }
@@ -114,13 +96,16 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="shell">
-      <a class="brand" href="./">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="./" aria-label="TransFlow 首页">
         <img src="./transflow.ico" width="28" height="28" alt="">
         <span>TransFlow</span>
       </a>
-      <a class="back-link" href="./">返回下载页</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./">首页</a>
+        <a href="./help.html" aria-current="page">帮助文档</a>
+      </nav>
     </div>
   </header>
 
