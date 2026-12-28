@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按工作流程了解 TransFlow 的项目新建、项目资料更新、AI 术语筛选与翻译，以及 AI 对话。">
+  <meta name="description" content="按工作流程了解 TransFlow 的项目新建、翻译文档合并、项目资料更新、AI 术语筛选与翻译，以及 AI 对话。">
   <meta name="theme-color" content="#fbf7f2">
   <link rel="icon" href="./transflow.ico">
   <link rel="stylesheet" href="./site-nav.css?v=2">
@@ -145,6 +145,7 @@
               <li><a href="#lingotek">LingotekCatch</a></li>
             </ul>
           </li>
+          <li><a href="#merge-documents">翻译文档合并（按需）</a></li>
           <li>
             <a href="#materials">项目资料更新</a>
             <ul>
@@ -259,6 +260,23 @@
               </figure>
             </div>
           </section>
+        </section>
+
+        <section class="chapter" id="merge-documents" aria-labelledby="merge-documents-title">
+          <h2 id="merge-documents-title">翻译文档合并（按需）</h2>
+          <p>同一篇文档被分成多份文件时，可以先合并再翻译，让 AI 参考全文的上下文，保持术语和译法一致。</p>
+          <div class="split">
+            <ol class="steps">
+              <li>进入项目，在翻译文档列表按原文顺序勾选至少两份文档，先勾选的排在前面。</li>
+              <li>点击<strong>合并文档</strong>并核对顺序。打开合并后的文档，统一执行<strong>AI预翻译</strong>。</li>
+              <li>处理完成后回到文档列表，在合并文档的操作栏点击<strong>拆分</strong>。译文会按原来的文件和句段顺序写回，可分别导出交付。</li>
+            </ol>
+            <figure>
+              <a class="shot" href="./help-images/merge-documents.webp" target="_blank" rel="noopener" aria-label="查看翻译文档合并示例大图">
+                <img src="./help-images/merge-documents.webp" width="1080" height="768" loading="lazy" alt="合并文档弹窗显示合并文档名称和三份文件的合并顺序。">
+              </a>
+            </figure>
+          </div>
         </section>
 
         <section class="chapter" id="materials" aria-labelledby="materials-title">
