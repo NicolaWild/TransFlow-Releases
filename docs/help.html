@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TransFlow 使用说明。了解如何创建项目、更新资料、筛选术语、预翻译、使用 AI 对话，以及采集和回填 Lingotek 文档。">
+  <meta name="description" content="TransFlow 使用说明。了解如何创建项目、导入 MemoQ 交接包、更新资料、筛选术语、预翻译、使用 AI 对话，以及采集和回填 Lingotek 文档。">
   <meta name="theme-color" content="#fbf7f2">
   <link rel="icon" href="./transflow.ico">
   <link rel="stylesheet" href="./site-nav.css">
@@ -119,6 +119,7 @@
         <strong>目录</strong>
         <ul>
           <li><a href="#create">创建项目</a></li>
+          <li><a href="#memoq">MemoQ 导入</a></li>
           <li><a href="#materials">更新项目资料</a></li>
           <li><a href="#translate">术语筛选与翻译</a></li>
           <li><a href="#chat">AI 对话</a></li>
@@ -135,13 +136,34 @@
                 <li>按需选择一个或多个 <strong>TB 术语库</strong>和 <strong>TM 翻译记忆库</strong>，供项目里的文档共用。</li>
                 <li>选择或拖入翻译文档，创建后到文档列表点<strong>打开</strong>。也可以先建项目，再点「上传文档」。</li>
               </ol>
-              <p class="note">如果显示正在匹配 TM/TB，等匹配完成后再打开文档。memoQ 交接包从「导入Memoq」入口导入。</p>
+              <p class="note">如果显示正在匹配 TM/TB，等匹配完成后再打开文档。</p>
             </div>
             <figure>
               <a class="shot" href="./help-images/create-project.webp" target="_blank" rel="noopener" aria-label="查看创建项目示例大图">
                 <img src="./help-images/create-project.webp" width="1350" height="1218" alt="创建项目弹窗内可选择业务、语言、TM、TB 和翻译文档。">
               </a>
               <figcaption>创建项目时可一次添加多份文档。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="memoq" aria-labelledby="memoq-title">
+          <h2 id="memoq-title">MemoQ 导入</h2>
+          <div class="split">
+            <div>
+              <ol class="steps">
+                <li>在「翻译项目」点<strong>导入Memoq</strong>，选择或拖入 MemoQ 导出的 <code>.mqout</code> 交接包。</li>
+                <li>在预览里核对<strong>语言对和包内文件</strong>，填写项目名、选择业务。分类可选。</li>
+                <li>点<strong>导入并创建项目</strong>。包内与项目语言对匹配的 TM、TB 会一起导入并关联。等待导入和匹配完成后，打开翻译文档。</li>
+              </ol>
+              <p class="note">同一个包里的文档须使用同一语言对。多语种 TB 只导入当前项目语言对的术语。</p>
+              <p class="note">翻译完成后，在文档列表点<strong>导出 → 导出为 memoQ</strong>，用导出的双语文件更新 MemoQ 里的原文档。</p>
+            </div>
+            <figure>
+              <a class="shot" href="./help-images/memoq-import.webp" target="_blank" rel="noopener" aria-label="查看 MemoQ 导入示例大图">
+                <img src="./help-images/memoq-import.webp" width="1290" height="1197" loading="lazy" alt="导入 MemoQ 弹窗预览交接包的语言对、翻译文档、TM 和 TB，并可设置项目名称和业务。">
+              </a>
+              <figcaption>选择交接包后，先核对预览，再确认导入。</figcaption>
             </figure>
           </div>
         </section>
