@@ -6,39 +6,91 @@
   <title>TransFlow Mac 安装说明</title>
   <style>
     :root {
+      --ink: #231a16;
+      --muted: #68554b;
+      --line: #e4d6ca;
+      --accent: #b94522;
       color-scheme: light;
       font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
       line-height: 1.65;
-      color: #231a16;
+      color: var(--ink);
       background: #fbf7f2;
     }
+    * { box-sizing: border-box; }
     body { margin: 0; }
-    main { max-width: 42rem; margin: auto; padding: clamp(1.25rem, 6vw, 4rem); }
+    main { max-width: 58rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
     h1 { margin: 0 0 1.25rem; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.2; }
-    h2 { margin: 0 0 .65rem; font-size: 1.2rem; }
-    p, ol { margin: 0 0 1rem; }
-    ol { padding-left: 1.5rem; }
-    li + li { margin-top: .65rem; }
+    h2 { margin: 0 0 .6rem; font-size: clamp(1.1rem, 3vw, 1.3rem); }
+    p { margin: 0 0 .8rem; }
+    p:last-child { margin-bottom: 0; }
     a { color: #853019; text-underline-offset: .2em; }
     a:focus-visible { outline: 2px solid #a23d21; outline-offset: 3px; }
-    section { margin: 1.5rem 0; padding: 1.15rem 1.35rem; border: 1px solid #e4d6ca; border-radius: .9rem; background: #fff; }
-    .help { margin-bottom: 0; color: #68554b; font-size: .92rem; }
+    section { margin: 1rem 0; padding: clamp(1rem, 3.5vw, 1.55rem); border: 1px solid var(--line); border-radius: .9rem; background: #fff; }
+    .step-number { color: var(--accent); margin-right: .45em; }
+    figure { margin: 1rem 0; }
+    figcaption { margin-top: .5rem; color: var(--muted); font-size: .88rem; }
+    .shot { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .finder { max-width: 36rem; }
+    .finder .shot { aspect-ratio: 530 / 132; }
+    .finder img { position: absolute; top: -23%; left: 0; width: 173.2%; }
+    .drag-arrow { position: absolute; top: 82%; left: 19%; right: 18%; border-top: 3px solid var(--accent); }
+    .drag-arrow::before { content: ""; position: absolute; right: 100%; top: -6px; border-block: 5px solid transparent; border-right: 8px solid var(--accent); }
+    .warning-step { display: grid; grid-template-columns: 1fr minmax(0, 18rem); gap: 1rem; align-items: start; }
+    .warning-step figure { max-width: 18rem; margin: 0; }
+    .highlight { position: absolute; border: 2px solid var(--accent); border-radius: .45rem; pointer-events: none; }
+    .highlight-done { top: 78.6%; left: 5%; width: 44.7%; height: 15.3%; }
+    .highlight-privacy { top: 85.1%; left: 1%; width: 28.2%; height: 5.7%; }
+    .highlight-open { top: 54.5%; right: 3.5%; width: 10.7%; height: 4.8%; }
+    .settings-path { color: #853019; font-weight: 650; }
+    .help { color: var(--muted); font-size: .92rem; }
     footer { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+    @media (max-width: 38rem) {
+      .warning-step { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <main>
     <h1>TransFlow Mac 安装说明</h1>
-    <p>打开下载的 DMG，把 <strong>TransFlow</strong> 拖到<strong>应用程序</strong>，再从“应用程序”打开它。</p>
-    <section aria-labelledby="first-launch">
-      <h2 id="first-launch">首次打开提示无法验证开发者</h2>
-      <p>确认安装包来自 TransFlow 下载页后，按下面的步骤在 macOS 中确认打开。</p>
-      <ol>
-        <li>关闭安全提示。“仍要打开”只会在你尝试启动过 TransFlow 后出现。</li>
-        <li>打开<strong>系统设置 → 隐私与安全性</strong>，向下滚动到<strong>安全性</strong>，找到 TransFlow。</li>
-        <li>点击<strong>仍要打开（Open Anyway）</strong>，按系统弹窗提示确认。</li>
-      </ol>
-      <p class="help">如果这是单位管理的 Mac，且没有“仍要打开”选项，请联系 IT 管理员。</p>
+    <section aria-labelledby="install">
+      <h2 id="install"><span class="step-number">1.</span>把 TransFlow 拖到「应用程序」</h2>
+      <p>双击下载的 DMG，按图中箭头将橙色的 <strong>TransFlow</strong> 图标拖到 <strong>Applications</strong> 文件夹。</p>
+      <figure class="finder">
+        <div class="shot">
+          <img src="macos-install-images/finder-install.jpg" width="918" height="553" alt="TransFlow 安装盘，左侧是 Applications，右侧是橙色的 TransFlow 图标">
+          <span class="drag-arrow" aria-hidden="true"></span>
+        </div>
+        <figcaption>Applications 就是「应用程序」。复制完成后，从「应用程序」双击 TransFlow。</figcaption>
+      </figure>
+    </section>
+    <section class="warning-step" aria-labelledby="first-launch">
+      <div>
+        <h2 id="first-launch"><span class="step-number">2.</span>首次打开遇到安全提示</h2>
+        <p>如果 TransFlow 能正常打开，安装就完成了。</p>
+        <p>如果出现图中的验证提示，确认安装包来自 TransFlow 下载页，点击<strong>完成</strong>关闭提示，再进行下一步。</p>
+      </div>
+      <figure>
+        <div class="shot">
+          <img src="macos-install-images/first-open.png" width="520" height="436" alt="macOS 首次打开 App 时的验证提示，橙框标出左下方的完成按钮">
+          <span class="highlight highlight-done" aria-hidden="true"></span>
+        </div>
+        <figcaption>macOS 提示示例，图片来自 Apple 支持。</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="allow-open">
+      <h2 id="allow-open"><span class="step-number">3.</span>找到并点击「仍要打开」</h2>
+      <p class="settings-path">系统设置 → 隐私与安全性 → 安全性</p>
+      <p>在「隐私与安全性」右侧向下滚动，找到 <strong>TransFlow</strong> 的记录，点击<strong>仍要打开（Open Anyway）</strong>。按系统提示确认后，TransFlow 就会启动。</p>
+      <figure>
+        <div class="shot">
+          <img src="macos-install-images/privacy-open-anyway.png" width="1430" height="1196" alt="系统设置页面，橙框标出左侧的隐私与安全性，以及右侧安全性区域的仍要打开按钮">
+          <span class="highlight highlight-privacy" aria-hidden="true"></span>
+          <span class="highlight highlight-open" aria-hidden="true"></span>
+        </div>
+        <figcaption>系统界面示例，图片来自 Apple 支持。实际操作时请确认这里显示的是 TransFlow。</figcaption>
+      </figure>
+      <p class="help">「仍要打开」会在尝试启动 App 后出现，并保留约一小时。如果尝试打开后仍找不到按钮，且这是单位管理的 Mac，请联系 IT 管理员。</p>
     </section>
     <footer>
       <a href="https://nicolawild.github.io/TransFlow-Releases/">TransFlow 下载页</a>
