@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TransFlow 使用说明。了解如何创建项目、更新资料、筛选术语、预翻译、使用 AI 对话，以及采集和回填 Lingotek 文档。">
+  <meta name="theme-color" content="#fbf7f2">
+  <link rel="icon" href="./transflow.ico">
+  <title>TransFlow 使用说明</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbf7f2;
+      --surface: #fffdfb;
+      --ink: #26201d;
+      --muted: #63554e;
+      --accent: #a23d21;
+      --line: #e5d8cc;
+      --tint: #f6ebe1;
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .shell { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .topbar .shell {
+      display: flex;
+      min-height: 3.65rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      font-size: 1.16rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .brand img { display: block; }
+    .back-link { font-size: .91rem; font-weight: 600; }
+    .intro { padding: clamp(1.9rem, 5vw, 3.6rem) 0 clamp(1.45rem, 3vw, 2.4rem); }
+    h1, h2, h3 { margin: 0; line-height: 1.35; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -.04em; }
+    h2 { font-size: clamp(1.42rem, 3vw, 1.8rem); letter-spacing: -.02em; }
+    h3 { font-size: 1.08rem; }
+    .intro p { max-width: 42rem; margin: .7rem 0 0; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: clamp(1.3rem, 4vw, 3rem); }
+    .toc { align-self: start; position: sticky; top: 1.1rem; padding-block: .25rem; }
+    .toc strong { display: block; margin-bottom: .4rem; font-size: .85rem; color: var(--muted); }
+    .toc ul { list-style: none; padding: 0; margin: 0; }
+    .toc a { display: block; padding: .38rem .58rem; border-radius: .36rem; color: var(--ink); text-decoration: none; }
+    .toc a:hover { background: var(--tint); color: var(--accent); }
+    .content { min-width: 0; }
+    .chapter { scroll-margin-top: 1rem; border-top: 1px solid var(--line); padding-block: 1.45rem 2rem; }
+    .chapter h2 { margin-bottom: .65rem; }
+    .split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.3rem; align-items: start; }
+    ol, ul { padding-inline-start: 1.4rem; }
+    .steps { margin: .55rem 0; }
+    .steps li + li { margin-top: .58rem; }
+    .steps li::marker { color: var(--accent); font-weight: 700; }
+    .note { margin: .8rem 0 0; color: var(--muted); font-size: .94rem; }
+    figure { min-width: 0; margin: 1rem 0 0; }
+    .split figure, .gallery figure { margin: 0; }
+    .shot {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      background: var(--surface);
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot:hover { border-color: var(--accent); }
+    figcaption { margin: .34rem 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+    details { margin-top: 1rem; }
+    summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+    .examples {
+      margin: .8rem 0 0;
+      padding: .45rem 1rem;
+      border-left: 3px solid var(--accent);
+      background: var(--tint);
+    }
+    .examples dt { margin-top: .33rem; font-weight: 650; }
+    .examples dd { margin: 0 0 .48rem; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; align-items: start; }
+    .writeback { margin-top: 1.5rem; }
+    .warning { margin: .65rem 0 0; font-size: .93rem; color: var(--muted); }
+    code { background: var(--tint); border-radius: .22rem; padding: .12em .28em; overflow-wrap: anywhere; }
+    .page-footer { border-top: 1px solid var(--line); padding: .8rem 0 2rem; color: var(--muted); font-size: .85rem; }
+    @media (max-width: 780px) {
+      .layout { display: block; }
+      .toc { position: static; margin-bottom: .75rem; }
+      .toc ul { display: flex; gap: .3rem; flex-wrap: wrap; }
+      .toc a { background: var(--tint); font-size: .88rem; }
+    }
+    @media (max-width: 640px) {
+      .split, .gallery { grid-template-columns: minmax(0, 1fr); }
+      .chapter { padding-bottom: 1.5rem; }
+    }
+    @media print {
+      :root { background: white; }
+      .topbar, .toc { display: none; }
+      .shell { width: 100%; }
+      .layout { display: block; }
+      figure { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell">
+      <a class="brand" href="./">
+        <img src="./transflow.ico" width="28" height="28" alt="">
+        <span>TransFlow</span>
+      </a>
+      <a class="back-link" href="./">返回下载页</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <h1>TransFlow 使用说明</h1>
+      <p>创建项目并准备资料，用 AI 处理术语和译文，再通过对话检查与修订。</p>
+    </header>
+    <div class="layout">
+      <nav class="toc" aria-label="使用说明目录">
+        <strong>目录</strong>
+        <ul>
+          <li><a href="#create">创建项目</a></li>
+          <li><a href="#materials">更新项目资料</a></li>
+          <li><a href="#translate">术语筛选与翻译</a></li>
+          <li><a href="#chat">AI 对话</a></li>
+          <li><a href="#lingotek">LingotekCatch</a></li>
+        </ul>
+      </nav>
+      <div class="content">
+        <section class="chapter" id="create" aria-labelledby="create-title">
+          <h2 id="create-title">创建项目</h2>
+          <div class="split">
+            <div>
+              <ol class="steps">
+                <li>在「翻译项目」点<strong>创建项目</strong>，填写名称，选择业务和原文、译文语种。</li>
+                <li>按需选择一个或多个 <strong>TB 术语库</strong>和 <strong>TM 翻译记忆库</strong>，供项目里的文档共用。</li>
+                <li>选择或拖入翻译文档，创建后到文档列表点<strong>打开</strong>。也可以先建项目，再点「上传文档」。</li>
+              </ol>
+              <p class="note">如果显示正在匹配 TM/TB，等匹配完成后再打开文档。memoQ 交接包从「导入Memoq」入口导入。</p>
+            </div>
+            <figure>
+              <a class="shot" href="./help-images/create-project.webp" target="_blank" rel="noopener" aria-label="查看创建项目示例大图">
+                <img src="./help-images/create-project.webp" width="1350" height="1218" alt="创建项目弹窗内可选择业务、语言、TM、TB 和翻译文档。">
+              </a>
+              <figcaption>创建项目时可一次添加多份文档。</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="chapter" id="materials" aria-labelledby="materials-title">
+          <h2 id="materials-title">更新项目资料</h2>
+          <p>在项目列表或文档列表点<strong>资料</strong>，管理这三类内容。</p>
+          <ul class="steps">
+            <li><strong>关联文档</strong>　在「其它资料」旁点 <strong>＋</strong>，上传风格指南、客户要求或译例。处理完成后可在左侧打开转换后的 Markdown。</li>
+            <li><strong>提示词（翻译）</strong>　定义译法、文风和术语要求。可直接编辑并保存，也可上传 Markdown，或点「自动生成提示词」从参考资料生成。</li>
+            <li><strong>规则（自检）</strong>　保存数字、格式、变量等检查要求。点「自动生成规则」，或上传符合格式的 JSON。生成后核对表格里的规则。</li>
+          </ul>
+          <figure>
+            <a class="shot" href="./help-images/project-materials.webp" target="_blank" rel="noopener" aria-label="查看项目资料示例大图">
+              <img src="./help-images/project-materials.webp" width="2103" height="1359" loading="lazy" alt="项目资料弹窗左侧是翻译要求和其它资料，右侧可切换提示词与自检规则。">
+            </a>
+            <figcaption>左侧切换参考资料，右上角可生成、上传或下载当前类型的翻译要求。</figcaption>
+          </figure>
+          <details>
+            <summary>查看翻译规则表格示例</summary>
+            <figure>
+              <a class="shot" href="./help-images/translation-rules.webp" target="_blank" rel="noopener" aria-label="查看翻译规则示例大图">
+                <img src="./help-images/translation-rules.webp" width="2103" height="1359" loading="lazy" alt="规则自检页以表格展示规则名称、适用范围、说明和处理级别。">
+              </a>
+            </figure>
+          </details>
+        </section>
+
+        <section class="chapter" id="translate" aria-labelledby="translate-title">
+          <h2 id="translate-title">AI 术语筛选与翻译</h2>
+          <p>首次使用 AI 时，在项目页右上角点「密钥配置」，填写并验证服务密钥。</p>
+          <ol class="steps">
+            <li><strong>准备术语。</strong>已选 TB 或 TM 时，可以点「关联 TB/TM」更新匹配结果。</li>
+            <li><strong>筛选术语。</strong>点「AI术语筛选」，根据当前句段的语境判断术语是否生效。在右侧「关联内容」核对结果，也能手动调整生效状态。</li>
+            <li><strong>开始翻译。</strong>点「AI预翻译」，用项目提示词、参考资料、生效术语和 TM 生成译文。锁定句段，以及已有译文且 TM 匹配为 100% 的句段，保留原译文。</li>
+          </ol>
+          <p class="note">预翻译交付后，在「AI 对话」查看自检报告和需要核对的句段。</p>
+          <figure>
+            <a class="shot" href="./help-images/ai-tools.webp" target="_blank" rel="noopener" aria-label="查看术语筛选与预翻译示例大图">
+              <img src="./help-images/ai-tools.webp" width="2160" height="1125" loading="lazy" alt="编辑器上方有 AI 术语筛选和 AI 预翻译按钮，右侧显示当前句段关联的 TB 和 TM。">
+            </a>
+            <figcaption>在同一个编辑器里运行术语筛选、预翻译并查看关联内容。</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="chat" aria-labelledby="chat-title">
+          <h2 id="chat-title">用 AI 对话检查和修改</h2>
+          <p>点编辑器右上角<strong>关联 / AI 对话</strong>，切到「AI 对话」。对话会带上当前文档全文。要指定修改范围，可以在指令里写出句段号。</p>
+          <dl class="examples">
+            <dt>检查译文</dt>
+            <dd>检查数字、单位和漏译，列出有问题的句段。</dd>
+            <dt>修订译法</dt>
+            <dd>把「服务模式」统一改为「检修模式」，完成后告诉我改了哪些句段。</dd>
+            <dt>更新项目规则</dt>
+            <dd>以后按钮和选项卡名称统一用「」标注，请把这条要求保存到项目翻译规则。</dd>
+          </dl>
+          <p class="note">同一项目保留对话历史，可以接着上一轮继续提要求。保存规则后，到「资料 → 规则（自检）」核对生效内容。</p>
+          <figure>
+            <a class="shot" href="./help-images/ai-chat.webp" target="_blank" rel="noopener" aria-label="查看 AI 对话示例大图">
+              <img src="./help-images/ai-chat.webp" width="2160" height="1125" loading="lazy" alt="AI 对话侧栏展示全文检查、译文修订和项目翻译规则保存结果。">
+            </a>
+            <figcaption>同一轮对话可以检查译文、应用修订并保存项目规则。</figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="lingotek" aria-labelledby="lingotek-title">
+          <h2 id="lingotek-title">LingotekCatch 采集与回填</h2>
+          <p>在运行 TransFlow 的电脑上，点项目列表右上角<strong>LingotekCatch</strong>。</p>
+          <div class="gallery">
+            <div>
+              <h3>自动采集</h3>
+              <p>打开「自动模式」开关，定期采集 Lingotek <strong>Unassigned</strong> 中的新文档和关联的 TM、TB。关闭开关即可停止。</p>
+              <figure>
+                <a class="shot" href="./help-images/lingotek-auto.webp" target="_blank" rel="noopener" aria-label="查看 Lingotek 自动采集示例大图">
+                  <img src="./help-images/lingotek-auto.webp" width="1050" height="441" loading="lazy" alt="Lingotek 采集弹窗的自动模式和采集开关。">
+                </a>
+              </figure>
+            </div>
+            <div>
+              <h3>按链接采集</h3>
+              <p>在「手动模式 → 链接输入」每行粘贴一个 Workbench 翻译链接，再点「开始采集」。批量导入 CSV 时，列名用 <code>workbench_translate_url</code>。</p>
+              <figure>
+                <a class="shot" href="./help-images/lingotek-link.webp" target="_blank" rel="noopener" aria-label="查看 Lingotek 链接采集示例大图">
+                  <img src="./help-images/lingotek-link.webp" width="1050" height="687" loading="lazy" alt="在手动模式下选择链接输入并粘贴文档链接，再点击开始采集。">
+                </a>
+              </figure>
+            </div>
+          </div>
+          <p class="note">出现登录提示时，在打开的 Chrome 页面登录，再回 TransFlow 点「已完成登录」。在项目列表查看采集进度。</p>
+          <h3 class="writeback">回填译文</h3>
+          <div class="split">
+            <div>
+              <ol class="steps">
+                <li>核对译文后，在采集所得的文档列表或编辑器中点<strong>Lingotek 回填</strong>。</li>
+                <li>点<strong>确认回填</strong>。如需登录，按提示完成后继续。结束后查看回填数量和未确认保存的句段。</li>
+              </ol>
+              <p class="warning">回填可能覆盖 Lingotek 已有译文。空白、锁定或只读句段会跳过。</p>
+            </div>
+            <figure>
+              <a class="shot" href="./help-images/lingotek-writeback.webp" target="_blank" rel="noopener" aria-label="查看 Lingotek 回填示例大图">
+                <img src="./help-images/lingotek-writeback.webp" width="870" height="246" loading="lazy" alt="Lingotek 回填确认框，提示核对覆盖范围后点击确认回填。">
+              </a>
+            </figure>
+          </div>
+        </section>
+        <footer class="page-footer">截图采用示例项目。点击图片可查看大图。</footer>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
